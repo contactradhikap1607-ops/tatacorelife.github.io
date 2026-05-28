@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tata Corelife | High-Absorption Supplements Made Simple</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        [x-cloak] { display: none !important; }
+        html { scroll-behavior: smooth; font-family: system-ui, -apple-system, sans-serif; }
+    </style>
+</head>
+<body class="bg-[#fafaf9] text-slate-900 antialiased font-sans" x-data="{ page: 'home', quizOpen: false, currentPdp: 'magnesium', searchOpen: false, searchQuery: '', shopSelection: 'all', scienceTab: 'sleep' }">
+
+    <div class="bg-amber-500 text-slate-950 text-center py-2 text-xs font-black tracking-widest uppercase animate-pulse">
+        🔥 Get a free lab test with your first order! 🔥
+    </div>
+
+    <header class="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-md shadow-xs">
+        <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
+            <button @click="page = 'home'; window.scrollTo(0,0)" class="text-xl font-black tracking-tight text-slate-950 focus:outline-none">
+                tata <span class="text-emerald-700 font-light tracking-wide">corelife</span>
+            </button>
+            
+            <nav class="hidden md:flex items-center space-x-10 text-[11px] font-bold uppercase tracking-widest text-slate-500">
+                <button @click="page = 'home'; window.scrollTo(0,0)" :class="page === 'home' ? 'text-emerald-800 border-b-2 border-emerald-800' : 'hover:text-slate-950'" class="pb-1 focus:outline-none transition-all">Home</button>
+                <button @click="page = 'shop'; shopSelection = 'all'; window.scrollTo(0,0)" :class="page === 'shop' ? 'text-emerald-800 border-b-2 border-emerald-800' : 'hover:text-slate-950'" class="pb-1 focus:outline-none transition-all">Shop Online</button>
+                <button @click="page = 'science'; scienceTab = 'sleep'; window.scrollTo(0,0)" :class="page === 'science' ? 'text-emerald-800 border-b-2 border-emerald-800' : 'hover:text-slate-950'" class="pb-1 focus:outline-none transition-all">Science Explained</button>
+                <a href="#" class="hover:text-slate-950 transition-colors">Refer & Earn</a>
+                <span class="bg-emerald-50 text-emerald-800 font-extrabold px-3 py-1 rounded text-[9px] border border-emerald-200/60">Free Lab Tests</span>
+            </nav>
+
+            <div class="flex items-center space-x-5 text-slate-600">
+                <button @click="searchOpen = !searchOpen" class="hover:text-emerald-700 transition focus:outline-none flex items-center space-x-1">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                    <span class="text-[10px] font-bold tracking-wider text-slate-400 hidden lg:inline">QUICK SEARCH</span>
+                </button>
+                <button class="hover:text-emerald-700 transition relative focus:outline-none">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
+                    <span class="absolute -right-1.5 -top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-emerald-700 text-[9px] font-bold text-white">1</span>
+                </button>
+            </div>
+        </div>
+
+        <div x-show="searchOpen" x-transition x-cloak class="bg-slate-50 border-b border-slate-200 p-4 shadow-inner">
+            <div class="max-w-3xl mx-auto flex gap-2 relative">
+                <input type="text" placeholder="What health goal are you working on today? (e.g., Sleep, Energy, Bloating, Hair)..." x-model="searchQuery" class="w-full bg-white border border-slate-300 rounded-lg px-4 py-2.5 text-xs focus:outline-none focus:border-emerald-700 shadow-xs">
+                <button @click="searchOpen = false" class="text-xs font-bold px-3 text-slate-400 hover:text-slate-900 focus:outline-none">CLOSE</button>
+                
+                <div x-show="searchQuery.length > 0" class="absolute left-0 right-0 top-full bg-white border border-slate-200 rounded-b-xl shadow-xl z-50 mt-1 max-h-56 overflow-y-auto p-2 text-xs">
+                    <button @click="page='pdp'; currentPdp='magnesium'; searchQuery=''; searchOpen=false; window.scrollTo(0,0)" class="w-full text-left p-2.5 hover:bg-slate-50 rounded flex justify-between"><span>Magnesium Bisglycinate (Deep Sleep Solution)</span><span class="text-emerald-700 font-bold">₹1,249</span></button>
+                    <button @click="page='pdp'; currentPdp='creatine'; searchQuery=''; searchOpen=false; window.scrollTo(0,0)" class="w-full text-left p-2.5 hover:bg-slate-50 rounded flex justify-between"><span>Liposomal Creatine + Electrolytes (Everyday Energy)</span><span class="text-emerald-700 font-bold">₹1,899</span></button>
+                    <button @click="page='shop'; shopSelection='all'; searchQuery=''; searchOpen=false; window.scrollTo(0,0)" class="w-full text-left p-2.5 hover:bg-slate-50 rounded text-slate-400"><span>Browse All 10 High-Absorption Supplements</span></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main x-show="page === 'home'" x-transition>
+        
+        <section class="bg-white py-24 border-b border-slate-200/60 relative overflow-hidden">
+            <div class="mx-auto max-w-7xl px-6 lg:grid lg:grid-cols-12 lg:gap-16 items-center">
+                <div class="lg:col-span-7">
+                    <h1 class="text-4xl font-light tracking-tight text-slate-900 sm:text-5xl lg:text-6xl leading-[1.12] mb-6">
+                        Foundational health for modern life, foundational vitality not surface symptoms
+                    </h1>
+                    <p class="text-base text-slate-600 leading-relaxed max-w-2xl mb-10">
+                        We do not believe in temporary quick fixes or masking warning signs after your body is already exhausted. True health means nourishing your system at a deep cellular level. While ordinary supplement powders dissolve poorly and cause painful stomach bloating or gas, Tata Corelife formulas are gentle on your stomach and easy for your cells to absorb. We help you stay active, energized, and balanced from the inside out.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center">
+                        <button @click="quizOpen = true" class="flex items-center justify-center space-x-2 rounded-full bg-emerald-800 px-8 py-4 text-xs font-bold uppercase tracking-wider text-white shadow-md hover:bg-emerald-900 transition focus:outline-none">
+                            <span>🧭 Take Health Assessment Quiz</span>
+                        </button>
+                        <button @click="page = 'shop'; shopSelection = 'all'; window.scrollTo(0,0)" class="flex items-center justify-center rounded-full bg-slate-900 text-white px-8 py-4 text-xs font-bold uppercase tracking-wider hover:bg-slate-800 transition focus:outline-none">
+                            Shop Online Catalogue
+                        </button>
+                    </div>
+                </div>
+                <div class="mt-16 lg:mt-0 lg:col-span-5 relative">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-emerald-100 to-amber-50 rounded-2xl rotate-2 transform -z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=600&q=80" alt="Joyful healthy people stretching in clear morning sunlight" class="w-full object-cover rounded-2xl shadow-md aspect-square border border-slate-200/60">
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-16">
+                <div>
+                    <span class="text-[10px] font-bold text-emerald-800 uppercase tracking-widest block mb-1">Our Daily Wellness Range</span>
+                    <h2 class="text-3xl font-light text-slate-900 tracking-tight">Best Sellers</h2>
+                </div>
+                <button @click="page = 'shop'; shopSelection = 'all'; window.scrollTo(0,0)" class="text-xs font-bold text-emerald-800 hover:underline uppercase tracking-wider focus:outline-none">Explore All Products &rarr;</button>
+            </div>
+
+            <div class="grid grid-cols-1 gap-y-12 gap-x-6 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between hover:shadow-md transition cursor-pointer" @click="page = 'pdp'; currentPdp = 'magnesium'; window.scrollTo(0,0)">
+                    <div>
+                        <div class="w-full rounded-lg mb-4 overflow-hidden aspect-[16/10] bg-indigo-50 relative flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=400&q=80" class="absolute inset-0 w-full h-full object-cover opacity-25 mix-blend-multiply" alt="Magnesium Cover Image">
+                            <span class="text-3xl">🌙</span>
+                        </div>
+                        <span class="text-[9px] uppercase font-bold tracking-wider text-indigo-700 block mb-1 font-mono">Sleep and Relaxation</span>
+                        <h3 class="text-base font-semibold text-slate-900 mb-2">Magnesium Bisglycinate</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">Attached to a friendly protein carrier so your gut absorbs it smoothly like food, completely eliminating laxative runs or belly cramps.</p>
+                    </div>
+                    <div class="flex items-center justify-between border-t border-slate-100 pt-4 mt-6"><span class="text-sm font-semibold text-slate-900">₹1,249</span><span class="text-xs font-bold text-emerald-800 uppercase tracking-widest">Learn More &rarr;</span></div>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between hover:shadow-md transition cursor-pointer" @click="page = 'pdp'; currentPdp = 'creatine'; window.scrollTo(0,0)">
+                    <div>
+                        <div class="w-full rounded-lg mb-4 overflow-hidden aspect-[16/10] bg-amber-50 relative flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=400&q=80" class="absolute inset-0 w-full h-full object-cover opacity-25 mix-blend-multiply" alt="Creatine Cover Image">
+                            <span class="text-3xl">🔋</span>
+                        </div>
+                        <span class="text-[9px] uppercase font-bold tracking-wider text-amber-700 block mb-1 font-mono">Energy, Performance & Focus</span>
+                        <h3 class="text-base font-semibold text-slate-900 mb-2">Liposomal Creatine + Electrolytes</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">Ultra-fine micronized crystals combined with real hydration minerals to deliver smooth, ongoing stamina without muscle bloating.</p>
+                    </div>
+                    <div class="flex items-center justify-between border-t border-slate-100 pt-4 mt-6"><span class="text-sm font-semibold text-slate-900">₹1,899</span><span class="text-xs font-bold text-emerald-800 uppercase tracking-widest">Learn More &rarr;</span></div>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between hover:shadow-md transition cursor-pointer" @click="page = 'pdp'; currentPdp = 'collagen'; window.scrollTo(0,0)">
+                    <div>
+                        <div class="w-full rounded-lg mb-4 overflow-hidden aspect-[16/10] bg-pink-50 relative flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1556229167-aa31cf0226d4?auto=format&fit=crop&w=400&q=80" class="absolute inset-0 w-full h-full object-cover opacity-25 mix-blend-multiply" alt="Collagen Cover Image">
+                            <span class="text-3xl">✨</span>
+                        </div>
+                        <span class="text-[9px] uppercase font-bold tracking-wider text-pink-700 block mb-1 font-mono">Beauty Care</span>
+                        <h3 class="text-base font-semibold text-slate-900 mb-2">Collagen ++ Matrix Core</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">Low weight marine strands backed by antioxidant shields to trick structural cells into rebuilding healthy skin layers naturally.</p>
+                    </div>
+                    <div class="flex items-center justify-between border-t border-slate-100 pt-4 mt-6"><span class="text-sm font-semibold text-slate-900">₹2,850</span><span class="text-xs font-bold text-emerald-800 uppercase tracking-widest">Learn More &rarr;</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 bg-white border-t border-slate-200">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="text-center mb-16">
+                    <span class="text-[10px] tracking-widest uppercase font-mono text-emerald-800 font-bold block mb-2">Real Feedback From Our Community</span>
+                    <h2 class="text-3xl font-light text-slate-900">Customer Success Stories</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-[#fbfbfa] border border-slate-200 p-6 rounded-xl flex flex-col justify-between space-y-4 shadow-3xs">
+                        <p class="text-xs text-slate-600 leading-relaxed font-light italic">
+                            "I used to get horrible stomach cramps and gas whenever I took ordinary magnesium supplements for my workout recovery. Switching to Tata Corelife was a complete game changer. It feels completely light on my stomach, and I sleep like a baby every night now without any gut issues."
+                        </p>
+                        <div class="flex items-center space-x-3 pt-3 border-t border-slate-200/60">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=facearea&facepad=2&w=100&h=100&q=80" class="w-10 h-10 rounded-full object-cover border" alt="Ananya Portrait">
+                            <div><span class="text-xs font-bold text-slate-800 block">Ananya T., Designer</span><span class="text-[9px] text-slate-400 font-mono">Verified Member</span></div>
+                        </div>
+                    </div>
+                    <div class="bg-[#fbfbfa] border border-slate-200 p-6 rounded-xl flex flex-col justify-between space-y-4 shadow-3xs">
+                        <p class="text-xs text-slate-600 leading-relaxed font-light italic">
+                            "Severe afternoon bloating and uncomfortable stomach sounds used to ruin my focus at office meetings. The Tribiotics formula completely settled my digestive tract within the first week itself. I feel so much lighter and regular every single morning."
+                        </p>
+                        <div class="flex items-center space-x-3 pt-3 border-t border-slate-200/60">
+                            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=facearea&facepad=2&w=100&h=100&q=80" class="w-10 h-10 rounded-full object-cover border" alt="Vikram Portrait">
+                            <div><span class="text-xs font-bold text-slate-800 block">Vikram R., Software Architect</span><span class="text-[9px] text-slate-400 font-mono">Verified Member</span></div>
+                        </div>
+                    </div>
+                    <div class="bg-[#fbfbfa] border border-slate-200 p-6 rounded-xl flex flex-col justify-between space-y-4 shadow-3xs">
+                        <p class="text-xs text-slate-600 leading-relaxed font-light italic">
+                            "I have a gene variant that makes regular multivitamins useless because my liver can't process standard folic acid. Tata's methylated multivitamin solved it completely—the nutrients are already activated so my body can use them immediately for steady energy."
+                        </p>
+                        <div class="flex items-center space-x-3 pt-3 border-t border-slate-200/60">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=facearea&facepad=2&w=100&h=100&q=80" class="w-10 h-10 rounded-full object-cover border" alt="Meera Portrait">
+                            <div><span class="text-xs font-bold text-slate-800 block">Meera K., Research Fellow</span><span class="text-[9px] text-slate-400 font-mono">Verified Member</span></div>
+                        </div>
+                    </div>
+                    <div class="bg-[#fbfbfa] border border-slate-200 p-6 rounded-xl flex flex-col justify-between space-y-4 shadow-3xs">
+                        <p class="text-xs text-slate-600 leading-relaxed font-light italic">
+                            "Most creatine powders give me heavy stomach bloating and gas because they don't dissolve well in simple water. Tata's liposomal micronized mix dissolves perfectly into a completely smooth drink. No grittiness and zero digestive discomfort!"
+                        </p>
+                        <div class="flex items-center space-x-3 pt-3 border-t border-slate-200/60">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=facearea&facepad=2&w=100&h=100&q=80" class="w-10 h-10 rounded-full object-cover border" alt="Rohan Portrait">
+                            <div><span class="text-xs font-bold text-slate-800 block">Rohan S., Fitness Coach</span><span class="text-[9px] text-slate-400 font-mono">Verified Member</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main x-show="page === 'shop'" x-transition class="max-w-7xl mx-auto px-6 py-12" x-cloak>
+        
+        <button @click="page = 'home'; window.scrollTo(0,0)" class="text-[11px] font-bold uppercase tracking-widest text-slate-400 hover:text-slate-900 mb-8 block focus:outline-none">&larr; Return to Home</button>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <div class="lg:col-span-3 bg-white border border-slate-200 rounded-2xl p-5 space-y-5 shadow-2xs sticky top-24">
+                
+                <div>
+                    <span class="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest block mb-2">Shop by Category</span>
+                    <div class="flex flex-col space-y-1 text-left text-xs font-semibold text-slate-600">
+                        <button @click="shopSelection = 'energy'" :class="shopSelection === 'energy' ? 'text-emerald-700 bg-emerald-50 rounded px-2 py-1.5' : 'hover:text-slate-900 px-2 py-1.5'" class="text-left focus:outline-none">Energy, Performance & Cognition</button>
+                        <button @click="shopSelection = 'sleep'" :class="shopSelection === 'sleep' ? 'text-emerald-700 bg-emerald-50 rounded px-2 py-1.5' : 'hover:text-slate-900 px-2 py-1.5'" class="text-left focus:outline-none">Sleep and Relaxation</button>
+                        <button @click="shopSelection = 'heart'" :class="shopSelection === 'heart' ? 'text-emerald-700 bg-emerald-50 rounded px-2 py-1.5' : 'hover:text-slate-900 px-2 py-1.5'" class="text-left focus:outline-none">Heart and Inflammation</button>
+                        <button @click="shopSelection = 'beauty'" :class="shopSelection === 'beauty' ? 'text-emerald-700 bg-emerald-50 rounded px-2 py-1.5' : 'hover:text-slate-900 px-2 py-1.5'" class="text-left focus:outline-none">Beauty Care</button>
+                        <button @click="shopSelection = 'gut'" :class="shopSelection === 'gut' ? 'text-emerald-700 bg-emerald-50 rounded px-2 py-1.5' : 'hover:text-slate-900 px-2 py-1.5'" class="text-left focus:outline-none">Gut Health</button>
+                        <button @click="shopSelection = 'metabolic'" :class="shopSelection === 'metabolic' ? 'text-emerald-700 bg-emerald-50 rounded px-2 py-1.5' : 'hover:text-slate-900 px-2 py-1.5'" class="text-left focus:outline-none">Metabolic Support</button>
+                        <button @click="shopSelection = 'glp1'" :class="shopSelection === 'glp1' ? 'text-emerald-700 bg-emerald-50 rounded px-2 py-1.5' : 'hover:text-slate-900 px-2 py-1.5'" class="text-left focus:outline-none">GLP1</button>
+                        <button @click="shopSelection = 'multi'" :class="shopSelection === 'multi' ? 'text-emerald-700 bg-emerald-50 rounded px-2 py-1.5' : 'hover:text-slate-900 px-2 py-1.5'" class="text-left focus:outline-none">Multivitamins</button>
+                    </div>
+                </div>
+
+                <div class="border-t border-slate-100 pt-3">
+                    <span class="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest block mb-2">Shop by Health Concerns</span>
+                    <div class="flex flex-col space-y-1 text-left text-[11px] text-slate-600 font-medium">
+                        <button @click="shopSelection = 'sleep'" class="text-left px-2 py-1 rounded hover:bg-slate-50 hover:text-indigo-700 flex items-center justify-between"><span>🌙 Late-Night Racing Mind</span><span>&rarr;</span></button>
+                        <button @click="shopSelection = 'sleep'" class="text-left px-2 py-1 rounded hover:bg-slate-50 hover:text-indigo-700 flex items-center justify-between"><span>🦵 Muscle Twitches & Stiffness</span><span>&rarr;</span></button>
+                        <button @click="shopSelection = 'gut'" class="text-left px-2 py-1 rounded hover:bg-slate-50 hover:text-emerald-700 flex items-center justify-between"><span>🤢 Post-Meal Bloating & Gas</span><span>&rarr;</span></button>
+                        <button @click="shopSelection = 'energy'" class="text-left px-2 py-1 rounded hover:bg-slate-50 hover:text-amber-700 flex items-center justify-between"><span>🔋 Afternoon Slumps & Brain Fog</span><span>&rarr;</span></button>
+                        <button @click="shopSelection = 'beauty'" class="text-left px-2 py-1 rounded hover:bg-slate-50 hover:text-pink-600 flex items-center justify-between"><span>💅 Brittle Nails & Hair Fall</span><span>&rarr;</span></button>
+                        <button @click="shopSelection = 'glp1'" class="text-left px-2 py-1 rounded hover:bg-slate-50 hover:text-red-600 flex items-center justify-between"><span>🍰 Intense Sugar Cravings</span><span>&rarr;</span></button>
+                    </div>
+                </div>
+
+                <div class="border-t border-slate-100 pt-3">
+                    <button @click="shopSelection = 'all'" :class="shopSelection === 'all' ? 'bg-slate-950 text-white' : 'bg-slate-100 text-slate-700'" class="w-full text-center text-xs font-bold uppercase tracking-wider py-2.5 rounded-lg transition focus:outline-none">Show All 10 Products</button>
+                </div>
+            </div>
+
+            <div class="lg:col-span-9">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div x-show="shopSelection==='all' || shopSelection==='energy'" class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-between hover:shadow-md cursor-pointer" @click="page='pdp'; currentPdp='creatine'; window.scrollTo(0,0)">
+                        <div><h3 class="font-bold text-sm text-slate-950">Creatine + Electrolyte</h3><p class="text-xs text-slate-500 mt-1 font-light">Fine micronized powder that dissolves instantly to support body strength without gut stress.</p></div>
+                        <div class="border-t border-slate-100 pt-3 mt-4 flex justify-between items-center"><span class="text-xs font-bold">₹1,899</span><span class="text-[10px] uppercase font-bold text-emerald-800">Shop Now &rarr;</span></div>
+                    </div>
+                    <div x-show="shopSelection==='all' || shopSelection==='sleep'" class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-between hover:shadow-md cursor-pointer" @click="page='pdp'; currentPdp='magnesium'; window.scrollTo(0,0)">
+                        <div><h3 class="font-bold text-sm text-slate-950">Magnesium Bisglycinate</h3><p class="text-xs text-slate-500 mt-1 font-light">High absorption chelated formula to rest tight muscles and calm late-night racing thoughts smoothly.</p></div>
+                        <div class="border-t border-slate-100 pt-3 mt-4 flex justify-between items-center"><span class="text-xs font-bold">₹1,249</span><span class="text-[10px] uppercase font-bold text-emerald-800">Shop Now &rarr;</span></div>
+                    </div>
+                    <div x-show="shopSelection==='all' || shopSelection==='beauty'" class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-between hover:shadow-md cursor-pointer" @click="page='pdp'; currentPdp='collagen'; window.scrollTo(0,0)">
+                        <div><h3 class="font-bold text-sm text-slate-950">Collagen ++ Matrix Core</h3><p class="text-xs text-slate-500 mt-1 font-light">Low weight marine peptide blend with essential co-factors to trigger fresh skin radiance levels.</p></div>
+                        <div class="border-t border-slate-100 pt-3 mt-4 flex justify-between items-center"><span class="text-xs font-bold">₹2,850</span><span class="text-[10px] uppercase font-bold text-emerald-800">Shop Now &rarr;</span></div>
+                    </div>
+                    <div x-show="shopSelection==='all' || shopSelection==='heart'" class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-between hover:shadow-md cursor-pointer">
+                        <div><h3 class="font-bold text-sm text-slate-950">Omega 3 + Antioxidants</h3><p class="text-xs text-slate-500 mt-1 font-light">Pure marine oils locked inside a protective antioxidant grid to keep the softgels completely fresh.</p></div>
+                        <div class="border-t border-slate-100 pt-3 mt-4 flex justify-between items-center"><span class="text-xs font-bold">₹1,950</span><span class="text-[10px] uppercase font-bold text-emerald-800">Shop Now &rarr;</span></div>
+                    </div>
+                    <div x-show="shopSelection==='all' || shopSelection==='beauty'" class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-between hover:shadow-md cursor-pointer">
+                        <div><h3 class="font-bold text-sm text-slate-950">Liposomal Glutathione + Hyaluronic Acid</h3><p class="text-xs text-slate-500 mt-1 font-light">Protects skin glow elements inside microscopic fat bubbles to glide smoothly past digestion barriers.</p></div>
+                        <div class="border-t border-slate-100 pt-3 mt-4 flex justify-between items-center"><span class="text-xs font-bold">₹3,200</span><span class="text-[10px] uppercase font-bold text-emerald-800">Shop Now &rarr;</span></div>
+                    </div>
+                    <div x-show="shopSelection==='all' || shopSelection==='gut'" class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-between hover:shadow-md cursor-pointer">
+                        <div><h3 class="font-bold text-sm text-slate-950">Tribiotics (Pre + Pro + Post)</h3><p class="text-xs text-slate-500 mt-1 font-light">Complete three-phase stomach sync built to eliminate post-meal bloating and gas pain.</p></div>
+                        <div class="border-t border-slate-100 pt-3 mt-4 flex justify-between items-center"><span class="text-xs font-bold">₹1,650</span><span class="text-[10px] uppercase font-bold text-emerald-800">Shop Now &rarr;</span></div>
+                    </div>
+                    <div x-show="shopSelection==='all' || shopSelection==='beauty'" class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-between hover:shadow-md cursor-pointer">
+                        <div><h3 class="font-bold text-sm text-slate-950">Liposomal Biotin</h3><p class="text-xs text-slate-500 mt-1 font-light">Lipid-coated hair follicle food that delivers raw strength directly to brittle roots.</p></div>
+                        <div class="border-t border-slate-100 pt-3 mt-4 flex justify-between items-center"><span class="text-xs font-bold">₹1,150</span><span class="text-[10px] uppercase font-bold text-emerald-800">Shop Now &rarr;</span></div>
+                    </div>
+                    <div x-show="shopSelection==='all' || shopSelection==='glp1' || shopSelection==='metabolic'" class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-between hover:shadow-md cursor-pointer">
+                        <div><h3 class="font-bold text-sm text-slate-950">Liposomal Berberine</h3><p class="text-xs text-slate-500 mt-1 font-light">Controls intense sugar cravings and flatlines energy crashes safely at small, high-absorption doses.</p></div>
+                        <div class="border-t border-slate-100 pt-3 mt-4 flex justify-between items-center"><span class="text-xs font-bold">₹2,199</span><span class="text-[10px] uppercase font-bold text-emerald-800">Shop Now &rarr;</span></div>
+                    </div>
+                    <div x-show="shopSelection==='all' || shopSelection==='multi'" class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-between hover:shadow-md cursor-pointer">
+                        <div><h3 class="font-bold text-sm text-slate-950">Methylated Multivitamin for Women</h3><p class="text-xs text-slate-500 mt-1 font-light">Already-activated active B factors that bypass genetic blockages for uncompromised cell energy values.</p></div>
+                        <div class="border-t border-slate-100 pt-3 mt-4 flex justify-between items-center"><span class="text-xs font-bold">₹1,450</span><span class="text-[10px] uppercase font-bold text-emerald-800">Shop Now &rarr;</span></div>
+                    </div>
+                    <div x-show="shopSelection==='all' || shopSelection==='multi'" class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-between hover:shadow-md cursor-pointer">
+                        <div><h3 class="font-bold text-sm text-slate-950">Methylated Multivitamin for Men</h3><p class="text-xs text-slate-500 mt-1 font-light">Pre-activated daily vitamin shields that your body recognizes instantly without complex liver steps.</p></div>
+                        <div class="border-t border-slate-100 pt-3 mt-4 flex justify-between items-center"><span class="text-xs font-bold">₹1,450</span><span class="text-[10px] uppercase font-bold text-emerald-800">Shop Now &rarr;</span></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <main x-show="page === 'pdp'" x-transition class="py-12 max-w-7xl mx-auto px-6" x-cloak x-data="{ currentSlide: 0, faqTab: null }">
+        <button @click="page = 'home'; window.scrollTo(0,0)" class="text-[11px] font-bold uppercase tracking-widest text-slate-400 hover:text-slate-950 mb-8 focus:outline-none block">&larr; Return to Home</button>
+        
+        <div class="border border-slate-200 rounded-2xl bg-white p-6 lg:p-12 shadow-xs">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-16">
+                
+                <div>
+                    <div class="bg-slate-100 border border-slate-200 rounded-xl aspect-video flex flex-col justify-between p-4 relative overflow-hidden shadow-inner">
+                        <div class="my-auto w-full h-full max-h-[80%] flex items-center justify-center">
+                            <div x-show="currentSlide === 0" x-transition class="w-full h-full flex flex-col justify-between p-2">
+                                <img src="image_f8924d.png" class="max-h-[80%] object-contain mx-auto rounded-lg" alt="Front Of Pack Graphic Asset">
+                                <span class="text-[10px] font-mono text-slate-500 block text-center mt-1">Slide 1: Front view design layout</span>
+                            </div>
+                            <div x-show="currentSlide === 1" x-transition class="w-full h-full flex flex-col justify-between p-2">
+                                <img src="image_f8ffa5.jpg" class="max-h-[80%] object-contain mx-auto rounded-lg" alt="Back Label Active Ingredients">
+                                <span class="text-[10px] font-mono text-slate-500 block text-center mt-1">Slide 2: Back label nutritional data fields</span>
+                            </div>
+                            <div x-show="currentSlide === 2" x-transition class="w-full h-full flex flex-col justify-between p-2">
+                                <img src="image_f90322.jpg" class="max-h-[80%] object-contain mx-auto rounded-lg" alt="Core Intended Target Benefits">
+                                <span class="text-[10px] font-mono text-slate-500 block text-center mt-1">Slide 3: Intended body and mind health benefits</span>
+                            </div>
+                            <div x-show="currentSlide === 3" x-transition class="w-full h-full flex flex-col justify-between p-2">
+                                <img src="image_f9864b.jpg" class="max-h-[80%] object-contain mx-auto rounded-lg" alt="Absorption Mapping Matrix">
+                                <span class="text-[10px] font-mono text-slate-500 block text-center mt-1">Slide 4: Safe digestion and tissue absorption map</span>
+                            </div>
+                            <div x-show="currentSlide === 4" x-transition class="w-full h-full flex flex-col justify-between p-2">
+                                <img src="image_f9e006.jpg" class="max-h-[80%] object-contain mx-auto rounded-lg" alt="Recommended Strategic Pairings">
+                                <span class="text-[10px] font-mono text-slate-500 block text-center mt-1">Slide 5: Perfect synergy combination stack match</span>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-center space-x-2 pt-2">
+                            <template x-for="idx in [0,1,2,3,4]">
+                                <button @click="currentSlide = idx" class="h-2.5 w-2.5 rounded-full border transition-all" :class="currentSlide === idx ? 'bg-slate-950 border-slate-950 scale-110' : 'bg-slate-300 border-transparent'"></button>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 border border-amber-200 rounded-xl p-4 bg-amber-50/40 text-xs">
+                        <span class="font-bold text-amber-800 uppercase tracking-wider block text-[10px] mb-1">🕒 Usage Protocol</span>
+                        <p class="text-slate-700 leading-relaxed font-light" x-text="currentPdp === 'magnesium' ? 'Take 1 capsule easily around 30 to 45 minutes before your planned bed window with plain water to support muscle relaxation and deep sleep.' : 'Mix 1 full serving sachet into a glass of plain room temperature water early in the morning post-workout.'"></p>
+                    </div>
+
+                    <div class="mt-4 border border-slate-200 bg-white rounded-xl p-4 grid grid-cols-3 gap-2 text-center text-[10px] font-bold text-slate-600 uppercase tracking-wide">
+                        <div class="p-2 bg-slate-50 rounded border border-slate-100">🌿 FSSAI Certified</div>
+                        <div class="p-2 bg-slate-50 rounded border border-slate-100">🔬 Third-Party Pure</div>
+                        <div class="p-2 bg-slate-50 rounded border border-slate-100">🛡️ Heavy Metal Tested</div>
+                    </div>
+                </div>
+
+                <div class="mt-8 lg:mt-0 flex flex-col justify-between">
+                    <div>
+                        <span class="text-[10px] uppercase font-mono tracking-widest font-bold text-emerald-800 block mb-1">High Absorption Core</span>
+                        <h1 class="text-3xl font-light text-slate-900 mb-4" x-text="currentPdp==='magnesium'?'Magnesium Bisglycinate Complex':'Liposomal Creatine Protocol'"></h1>
+                        
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6 font-light">
+                            Standard mineral supplements pass straight through your gut without being absorbed correctly. Our formulations are completely different. By locking key nutrients inside specialized protein or fat bubble protective carriers, your body easily recognizes them as wholesome nourishment and processes them cleanly without stomach issues.
+                        </p>
+
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-6 shadow-3xs">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-xs text-slate-400">MRP Inclusive of all taxes</span>
+                                <span class="text-base font-bold text-slate-900" x-text="currentPdp==='magnesium'?'₹1,249':'₹1,899'"></span>
+                            </div>
+                            <button class="w-full bg-slate-900 text-white text-xs font-bold uppercase tracking-wider py-3.5 rounded-lg hover:bg-slate-800 transition">Add To My Daily Routine</button>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-slate-200 pt-6 mb-6">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">Verified Product Reviews</h3>
+                        <div class="bg-[#fcfcfb] p-4 border border-slate-200 rounded-xl text-xs space-y-2 shadow-3xs">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-amber-500 font-bold">★★★★★</span>
+                                <span class="font-extrabold text-slate-800" x-text="
+                                    currentPdp === 'magnesium' ? 'Deep, Restful Sleep Night After Night' :
+                                    currentPdp === 'creatine' ? 'Remarkable Stamina & Zero Stomach Fluid Bloat' :
+                                    currentPdp === 'collagen' ? 'Skin Feels Plumper & More Hydrated' : 'Excellent Everyday Energy Results'
+                                "></span>
+                            </div>
+                            <p class="text-slate-600 font-light leading-relaxed italic" x-text="
+                                currentPdp === 'magnesium' ? '\"I used to wake up at 3 AM with a racing mind. After 10 days of taking this before bed, I sleep straight through the night and feel completely refreshed in the morning. No stomach issues at all!\"' :
+                                currentPdp === 'creatine' ? '\"Most creatine powders make me bloated and feel heavy. This one dissolves completely in water and the electrolytes keep me hydrated during intense workouts. My stamina has definitely surged!\"' :
+                                currentPdp === 'collagen' ? '\"My skin feels so much more plump and hydrated after a month of using this. The fine lines around my eyes look softer, and it mixes perfectly into my morning drink.\"' :
+                                '\"Outstanding formula. Bypasses afternoon fatigue completely. It is gentle on my stomach and gives me a steady, balanced energy throughout the day.\"'
+                            "></p>
+                            <div class="pt-2 border-t border-slate-200/50 text-[10px] font-mono text-slate-400 font-bold" x-text="
+                                currentPdp === 'magnesium' ? 'Meera K. — Verified Purchase Database Log' :
+                                currentPdp === 'creatine' ? 'Rohan S. — Verified Purchase Database Log' :
+                                currentPdp === 'collagen' ? 'Priya M. — Verified Purchase Database Log' : 'Vikram R. — Verified Purchase Database Log'
+                            "></div>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-slate-200 pt-6">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">Frequently Asked Questions</h3>
+                        <div class="space-y-2 max-h-56 overflow-y-auto pr-2 font-light text-xs text-slate-600 leading-relaxed">
+                            <div class="border border-slate-200 rounded overflow-hidden">
+                                <button @click="faqTab = (faqTab === 1 ? null : 1)" class="w-full flex justify-between items-center p-2.5 bg-slate-50 font-semibold text-slate-700 text-left focus:outline-none"><span>1. Will this generate stomach bloating or loose runs?</span><span x-text="faqTab === 1 ? '−' : '+'"></span></button>
+                                <div x-show="faqTab === 1" class="p-3 bg-white border-t border-slate-100 text-slate-500">No. Standard mineral forms leave metallic debris behind in your gut which pulls fluid. Our items are bound to organic protein paths, absorbing smoothly like food.</div>
+                            </div>
+                            <div class="border border-slate-200 rounded overflow-hidden">
+                                <button @click="faqTab = (faqTab === 2 ? null : 2)" class="w-full flex justify-between items-center p-2.5 bg-slate-50 font-semibold text-slate-700 text-left focus:outline-none"><span>2. When is the best time of day to consume this supplement?</span><span x-text="faqTab === 2 ? '−' : '+'"></span></button>
+                                <div x-show="faqTab === 2" class="p-3 bg-white border-t border-slate-100 text-slate-500">Please review the dedicated Timing Protocol card on the left panel to crosscheck evening vs morning usage rules safely.</div>
+                            </div>
+                            <div class="border border-slate-200 rounded overflow-hidden">
+                                <button @click="faqTab = (faqTab === 3 ? null : 3)" class="w-full flex justify-between items-center p-2.5 bg-slate-50 font-semibold text-slate-700 text-left focus:outline-none"><span>3. Is it completely safe to take this product long term?</span><span x-text="faqTab === 3 ? '−' : '+'"></span></button>
+                                <div x-show="faqTab === 3" class="p-3 bg-white border-t border-slate-100 text-slate-500">Yes, absolutely. These are all-natural clean nutrient replenish layers, completely drug-free, non-habit forming, and verified clear of chemical inputs.</div>
+                            </div>
+                            <div class="border border-slate-200 rounded overflow-hidden">
+                                <button @click="faqTab = (faqTab === 4 ? null : 4)" class="w-full flex justify-between items-center p-2.5 bg-slate-50 font-semibold text-slate-700 text-left focus:outline-none"><span>4. How long until I notice visible improvements in my health?</span><span x-text="faqTab === 4 ? '−' : '+'"></span></button>
+                                <div x-show="faqTab === 4" class="p-3 bg-white border-t border-slate-100 text-slate-500">While cellular absorption triggers from night one, most members log clear progress in sleep stability and muscle recovery within 10 to 14 days of constant use.</div>
+                            </div>
+                            <div class="border border-slate-200 rounded overflow-hidden">
+                                <button @click="faqTab = (faqTab === 5 ? null : 5)" class="w-full flex justify-between items-center p-2.5 bg-slate-50 font-semibold text-slate-700 text-left focus:outline-none"><span>5. Can I open the capsule shell and mix it into hot beverages?</span><span x-text="faqTab === 5 ? '−' : '+'"></span></button>
+                                <div x-show="faqTab === 5" class="p-3 bg-white border-t border-slate-100 text-slate-500">We advise swallowing the capsule whole with simple room temperature water. Severe heat parameters can degrade the protective carrier bonds prematurely.</div>
+                            </div>
+                            <div class="border border-slate-200 rounded overflow-hidden">
+                                @click="faqTab = (faqTab === 6 ? null : 6)"
+                                <button @click="faqTab = (faqTab === 6 ? null : 6)" class="w-full flex justify-between items-center p-2.5 bg-slate-50 font-semibold text-slate-700 text-left focus:outline-none"><span>6. How are product batches verified clear of heavy metals?</span><span x-text="faqTab === 6 ? '−' : '+'"></span></button>
+                                <div x-show="faqTab === 6" class="p-3 bg-white border-t border-slate-100 text-slate-500">Every single production lot undergoes rigorous laboratory analysis loops. You can review full lab sheets transparently via our lower menu link nodes.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main x-show="page === 'science'" x-transition class="py-12 max-w-5xl mx-auto px-6" x-cloak>
+        <div class="mb-12">
+            <h1 class="text-3xl font-light text-slate-900">Science Explained Simply</h1>
+            <p class="text-xs text-slate-500 mt-1">Select a core health category tab below to instantly unlock the corresponding pathway animation breakdown and simplified educational blog notes.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 text-xs font-bold uppercase tracking-wider mb-8 border-b border-slate-200 pb-4">
+            <button @click="scienceTab = 'sleep'" :class="scienceTab === 'sleep' ? 'bg-emerald-800 text-white shadow-xs' : 'bg-white text-slate-600 border border-slate-200'" class="px-4 py-2.5 rounded-full transition focus:outline-none">🌙 Restful Sleep Wind-Down</button>
+            <button @click="scienceTab = 'energy'" :class="scienceTab === 'energy' ? 'bg-emerald-800 text-white shadow-xs' : 'bg-white text-slate-600 border border-slate-200'" class="px-4 py-2.5 rounded-full transition focus:outline-none">🔋 Everyday Energy & Focus</button>
+            <button @click="scienceTab = 'gut'" :class="scienceTab === 'gut' ? 'bg-emerald-800 text-white shadow-xs' : 'bg-white text-slate-600 border border-slate-200'" class="px-4 py-2.5 rounded-full transition focus:outline-none">🌿 Calm Gut & Digestion Axis</button>
+        </div>
+
+        <div class="space-y-12">
+            <div class="bg-slate-950 aspect-video rounded-2xl flex items-center justify-center relative shadow-inner border border-slate-900 cursor-pointer group">
+                <div class="w-14 h-14 bg-emerald-800 text-white font-bold rounded-full flex items-center justify-center shadow transition group-hover:scale-105 text-sm pl-0.5">▶</div>
+                <span class="absolute bottom-4 left-4 text-[10px] font-mono tracking-widest uppercase text-slate-400 bg-slate-900/90 px-3 py-1 rounded">
+                    Now Playing: <span x-text="scienceTab.toUpperCase()"></span> Absorption Overview Video [Play]
+                </span>
+            </div>
+
+            <div class="bg-white border border-slate-200 p-8 rounded-2xl shadow-3xs text-sm font-light text-slate-700 leading-relaxed">
+                <div x-show="scienceTab === 'sleep'" x-transition class="space-y-4">
+                    <h2 class="text-xl font-bold text-slate-950 font-sans">Why Ordinary Magnesium Blocks Sleep and Irritates Your Gut</h2>
+                    <p>Sleep serves as your body's essential overnight cellular clean-up system. While your body rests, brain cells flush out daytime mental clutter, metabolic tracks balance blood sugars, and muscle tissue runs direct fiber repair cycles. However, late-night screen tracking and daily cortisol pressures keep your central nervous lines locked into active alert states.</p>
+                    <p>Most over-the-counter sleep products deploy basic magnesium oxides that absorb poorly (only 4-5%), leaving behind heavy mineral deposits inside the intestinal tract. These free salts draw excessive water fields, causing stomach gurgling, painful cramps, and diarrhea. Tata Corelife locks elemental magnesium securely onto twin glycine carriers. Your gut tracks this complex smoothly as natural food, allowing it to enter the bloodstream calmly to ease tight nerve channels without digestive stress.</p>
+                </div>
+
+                <div x-show="scienceTab === 'energy'" x-transition class="space-y-4" x-cloak>
+                    <h2 class="text-xl font-bold text-slate-950 font-sans">Staying Energized Without Facing Painful Muscle Bloating</h2>
+                    <p>Every single physical motion, deep thought string, and quick heartbeat relies directly on ATP—the immediate energy currency of your cells. When your muscles perform work, ATP gives up a phosphate molecule and transforms into spent ADP. Creatine acts as your backup generator, donating its own molecules to recycle ADP back into active cell energy instantly.</p>
+                    <p>The core issue with basic gym creatine powders is their primitive crystal shape. Large particles settle at the bottom of your glass, failing to dissolve properly and creating a gritty mix that causes severe water logging and belly bloating. Our liposomal formulation micro-sizes monohydrate chains down to 20x smaller particles. Combined with natural hydration electrolytes, this structure speeds cell transport to feed performance channels directly.</p>
+                </div>
+
+                <div x-show="scienceTab === 'gut'" x-transition class="space-y-4" x-cloak>
+                    <h2 class="text-xl font-bold text-slate-950 font-sans">How the Gut-Brain Axis Clears Stomach Pressure & Trapped Gas Bubble Distress</h2>
+                    <p>Your gut microbiome contains trillions of microscopic organisms tasked with breaking down food lines, generating raw B vitamins, and filtering daily toxins. When stressful routines or processed diets shift this balance, malicious bacterial strains expand rapidly, generating ongoing hydrogen and methane gas bubbles that cause painful belly distention and noise.</p>
+                    <p>Ordinary single-strain probiotic drinks fail because vulnerable live bacteria get wiped out by intense stomach juices during early transit. Our Tribiotics system deploys a synchronized 3-phase shield. Prebiotics feed friendly bacteria, encapsulated Probiotics enter lower paths intact, and Postbiotics deliver vital fatty compounds to reinforce gut wall boundaries immediately for real relief.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div x-show="quizOpen" x-transition class="fixed inset-0 z-50 overflow-y-auto bg-slate-950/40 backdrop-blur-xs flex items-center justify-center p-4" x-cloak>
+        <div class="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200" @click.away="quizOpen = false" x-data="{ stateStep: 1, flowGoal: '' }">
+            <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex justify-between items-center text-[10px] font-mono text-slate-400 uppercase tracking-widest">
+                <span>Health Assessment Quiz — Slide <span x-text="stateStep"></span>/3</span>
+                <button @click="quizOpen = false" class="text-slate-400 hover:text-slate-600 text-lg font-bold focus:outline-none">&times;</button>
+            </div>
+
+            <div class="p-8" x-show="stateStep === 1" x-transition>
+                <h3 class="text-base font-semibold text-slate-900 mb-4">What health goal would you like to focus on today?</h3>
+                <div class="space-y-2 text-xs font-bold uppercase tracking-wider text-slate-700">
+                    <button @click="flowGoal = 'gut'; stateStep = 2" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-emerald-700 hover:bg-slate-50 flex justify-between focus:outline-none"><span>🌿 Gut Comfort & Bloat Removal</span><span>&rarr;</span></button>
+                    <button @click="flowGoal = 'sleep'; stateStep = 2" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-indigo-600 hover:bg-slate-50 flex justify-between focus:outline-none"><span>🌙 Restful Nights & Deep Sleep</span><span>&rarr;</span></button>
+                </div>
+            </div>
+
+            <div class="p-8" x-show="stateStep === 2" x-transition>
+                <h3 class="text-base font-semibold text-slate-900 mb-2">The Gut-Brain Connection</h3>
+                <p class="text-xs text-slate-500 leading-relaxed font-light mb-6">Over 90% of your body's calming serotonin is generated straight inside your gut ecosystem. When your stomach suffers from post-meal bloating or gas, it breaks down your sleep channels. Our customized package recommendation helps support both tracks at once.</p>
+                <button @click="stateStep = 3" class="w-full bg-slate-950 text-white py-3 rounded-lg text-xs font-bold uppercase tracking-wider hover:bg-slate-800 focus:outline-none">Generate My Stack &rarr;</button>
+            </div>
+
+            <div class="p-8" x-show="stateStep === 3" x-transition>
+                <h4 class="font-bold text-slate-900 text-sm text-center mb-4">Your Custom Core Routine Strategy</h4>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs font-semibold text-slate-800 space-y-2">
+                    <p class="text-emerald-800">• Tribiotics Core Matrix (Belly Bloating & Gas Relief)</p>
+                    <p class="text-indigo-800">• Amino Chelated Magnesium Bisglycinate (Deep Sleep Unwind)</p>
+                </div>
+                <button @click="quizOpen = false; stateStep = 1" class="w-full bg-slate-900 text-white font-bold uppercase text-xs py-3 rounded-lg mt-6 focus:outline-none">Order Baseline Stack</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="fixed bottom-6 left-6 z-50" x-data="{ chatBoxOpen: true }">
+        <button @click="chatBoxOpen = !chatBoxOpen" class="flex items-center space-x-3 bg-slate-950 text-white px-5 py-3.5 rounded-full shadow-2xl border border-slate-800 hover:bg-slate-900 transition focus:outline-none transform scale-105">
+            <span class="relative flex h-2.5 w-2.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span></span>
+            <span class="text-[11px] font-extrabold uppercase tracking-widest font-mono">🤖 Corelife AI Assistant</span>
+        </button>
+
+        <div x-show="chatBoxOpen" x-transition x-cloak class="absolute bottom-16 left-0 w-88 bg-white border border-slate-200 shadow-2xl rounded-2xl overflow-hidden flex flex-col h-96 z-50">
+            <div class="bg-slate-900 p-4 text-white flex justify-between items-center text-xs font-mono border-b border-slate-800">
+                <span class="font-bold">Corelife Safety Verification Engine</span>
+                <button @click="chatBoxOpen = false" class="text-slate-400 hover:text-white font-bold text-lg focus:outline-none leading-none">&times;</button>
+            </div>
+            <div class="p-4 flex-1 overflow-y-auto bg-slate-50 text-xs text-slate-600 leading-relaxed font-light">
+                <p class="bg-white p-3 rounded-xl border border-slate-200 shadow-3xs">
+                    Welcome. I am your verified **Tata Corelife AI Assistant**. 
+                    <br><br>
+                    Ask me any question regarding our amino-chelation protein pathways, pre-activated methylated factors, or lab safety test reports.
+                </p>
+            </div>
+            <div class="p-3 border-t border-slate-100 bg-white flex space-x-1.5">
+                <input type="text" placeholder="Ask about magnesium absorption comfort..." class="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:outline-none font-mono">
+                <button class="bg-slate-900 text-white px-4 py-2 rounded-lg text-[10px] font-bold uppercase focus:outline-none">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-slate-950 text-slate-400 text-xs py-16 border-t border-slate-900 mt-24">
+        <div class="mx-auto max-w-7xl px-6 grid grid-cols-1 md:grid-cols-12 gap-12 border-b border-slate-900 pb-12">
+            
+            <div class="md:col-span-5 space-y-4">
+                <div class="text-sm font-black text-white uppercase tracking-wider font-mono">tata corelife</div>
+                <h4 class="text-white text-base font-semibold tracking-tight font-sans">Subscribe to our weekly health briefings</h4>
+                <p class="text-[11px] text-slate-500 leading-relaxed font-light">Get a simple, weekly summary of clinical research papers, deep absorption pathway updates, and regulatory certificate verification maps straight to your inbox. No spam, ever.</p>
+                <div class="flex gap-2 max-w-md pt-2">
+                    <input type="email" placeholder="Enter your email address..." class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2.5 text-[11px] focus:outline-none focus:border-slate-700 text-slate-200 font-mono">
+                    <button class="bg-white text-slate-950 font-bold px-4 py-2.5 rounded-lg text-[10px] uppercase tracking-wider hover:bg-slate-100 transition focus:outline-none">SUBSCRIBE</button>
+                </div>
+            </div>
+
+            <div class="md:col-span-4 bg-slate-900/60 border border-slate-900 p-5 rounded-xl space-y-3">
+                <h4 class="text-white font-bold text-[11px] uppercase tracking-wider font-sans">Food Safety Connect App</h4>
+                <p class="text-[11px] text-slate-500 leading-relaxed font-light">We directly link into regulatory ecosystems. Use the official Food Safety Connect App to report food concerns, crosscheck authorized FBO corporate license codes, and monitor automated updates safely.</p>
+                
+                <div class="flex gap-4 pt-2">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-white rounded-lg p-1 flex items-center justify-center font-mono text-[8px] text-slate-900 font-bold border border-slate-800 shadow-inner">QR MATRIX</div>
+                        <span class="text-[9px] text-slate-500 font-mono block mt-1">Android App</span>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-white rounded-lg p-1 flex items-center justify-center font-mono text-[8px] text-slate-900 font-bold border border-slate-800 shadow-inner">QR MATRIX</div>
+                        <span class="text-[9px] text-slate-500 font-mono block mt-1">iOS App</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-3 grid grid-cols-2 gap-4 text-[11px] font-semibold text-slate-500 font-sans">
+                <div class="flex flex-col space-y-2">
+                    <a href="#" class="hover:text-white transition">Contact Us</a>
+                    <a href="#" class="hover:text-white transition">Terms of Service</a>
+                    <a href="#" class="hover:text-white transition">My Account</a>
+                    <a href="#" class="hover:text-white transition">My Loyalty Points</a>
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                </div>
+                <div class="flex flex-col space-y-2">
+                    <a href="#" class="hover:text-white transition">Our Policies</a>
+                    <a href="#" class="hover:text-white transition">Why We Exist</a>
+                    <a href="#" class="hover:text-white transition text-emerald-500 font-bold underline">Supplement Test Reports</a>
+                    <a href="#" class="hover:text-white transition">International Orders</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mx-auto max-w-7xl px-6 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] font-mono text-slate-600">
+            <span>&copy; 2026 Tata Corelife Structural Nutrition Framework. Verified FSSAI Code Replete.</span>
+            <div class="flex space-x-6 text-slate-400 uppercase tracking-widest font-bold">
+                <a href="#" class="hover:text-white transition">Twitter / X</a>
+                <a href="#" class="hover:text-white transition">Facebook</a>
+                <a href="#" class="hover:text-white transition">Instagram</a>
+                <a href="#" class="hover:text-white transition font-black text-red-500">YouTube Channel</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
